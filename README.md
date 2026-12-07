@@ -148,7 +148,7 @@ Identify genetic relationships between samples.
   - LD threshold: 0.3
   - Reference: TWB 2022
 - Kinship threshold:
-  - Kinship > 0.0084
+  - Kinship > 0.0884
 - Generate kinship matrix.
 
 ### PCAiR
