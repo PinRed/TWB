@@ -10,4 +10,4 @@ plink2 \
 --bfile GCR/"${ARRAY}"_S01_GCR \
 --remove "${ARRAY}_QC_sex_het.txt" \
 --make-bed \
---out "${ARRAY}_S03_QC
+--out "${ARRAY}_S03_QC"
