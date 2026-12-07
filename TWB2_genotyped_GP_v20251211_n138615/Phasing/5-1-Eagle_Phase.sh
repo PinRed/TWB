@@ -43,7 +43,6 @@ for chr in {1..22}; do
     INPUT="${INPUT_DIR}/${ARRAY}_chr${chr}.vcf.gz"
 
     REF_VCF="${REF_DIR}/chr${chr}.EAS.vcf.gz"
-    REF_MSAV="${REF_DIR_MSAV}/chr${chr}.EAS.msav"
 
     # Eagle-compatible GRCh38 genetic map
     MAP="${MAP_DIR}/genetic_map_hg38_withX.txt.gz"
@@ -62,7 +61,6 @@ for chr in {1..22}; do
 
     if [[ ! -s "$INPUT" ||
           ! -s "$REF_VCF" ||
-          ! -s "$REF_MSAV" ||
           ! -s "$MAP" ]]; then
 
         echo "chr${chr}: Missing input file"

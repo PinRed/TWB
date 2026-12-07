@@ -99,7 +99,7 @@ fwrite(merged_summary, out_summary_file, sep = "\t")
 
 # Export plain list of SNP IDs flagged as problematic for subsequent --exclude in PLINK
 problematic_ids <- merged_summary[PROBLEMATIC_ANY == TRUE, ID]
-fwrite(data.table(ID = problematic_ids), out_problem_file, col.names = FALSE, sep = "\t")
+fwrite(data.table(FID = problematic_ids, IID = problematic_ids), out_problem_file, col.names = FALSE, sep = "\t")
 
 # 7. Print summary statistics
 cat("\n========================================\n")

@@ -25,12 +25,12 @@ plink2 --bfile ../Primary_Sample_QC/${ARRAY}_S03_QC \
 
 plink2 --bfile ${ARRAY}_S03_QC_PSNPQC01_structural --freq --out "${ARRAY}_PSNPQC02_freq"
 
-awk 'NR > 1 && $5 == 0 {print $2}' \
-  ${ARRAY}_PSNPQC02_freq.afreq \
+awk 'NR > 1 && NF >= 5 && ($5 == 0 || $5 == 1) {print $2}' \
+  "${ARRAY}_PSNPQC02_freq.afreq" \
   > "${ARRAY}_PSNPQC02_monomorphic.snplist"
   
 # 由 frequency output 僅建立 MAF == 0 的 SNP list
-plink2 --bfile ${ARRAY}_PSNPQC01_structural \
+plink2 --bfile ${ARRAY}_S03_QC_PSNPQC01_structural \
   --exclude ${ARRAY}_PSNPQC02_monomorphic.snplist \
   --make-bed \
   --out "${ARRAY}_PSNPQC02_polymorphic"

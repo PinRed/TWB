@@ -246,7 +246,7 @@ rm -rf "${OUT_DIR}"
 ####################################################
 # 抓共同 SNP ID
 # 1. 抓出 SNP ID 並排序
-awk '{print $2}' SNP_QC/TWB1_S03_all_QC_clean.bim | sort > list_a.txt
+awk '{print $2}' ../Primary_SNP_QC/TWB1_S03_all_QC_clean.bim | sort > list_a.txt
 awk '{print $2}' TWB1_SNP_Batch_QC.bim | sort > list_b.txt
 
 # 2. 取兩者的交集

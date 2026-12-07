@@ -11,6 +11,7 @@ ARRAY="TWB2"
 
 REF_DIR_MSAV="1kgp_v5/Minimac_ReHap"
 
+INPUT_DIR="Phased_Impute_VCF/Phased"
 OUT_DIR="Phased_Impute_VCF/Imputed"
 LOG_DIR="${OUT_DIR}/logs"
 
@@ -36,7 +37,7 @@ for chr in {1..22}; do
 
     REF_MSAV="${REF_DIR_MSAV}/chr${chr}.EAS.msav"
 
-    PHASE_VCF="${OUT_DIR}/${ARRAY}_chr${chr}_phased.vcf.gz"
+    PHASE_VCF="${INPUT_DIR}/${ARRAY}_chr${chr}_phased.vcf.gz"
 
     IMPUTE_OUT="${OUT_DIR}/${ARRAY}_chr${chr}_imputed"
     IMPUTE_VCF="${IMPUTE_OUT}.dose.vcf.gz"
