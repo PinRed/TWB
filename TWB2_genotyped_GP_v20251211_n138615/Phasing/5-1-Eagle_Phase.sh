@@ -14,7 +14,8 @@ REF_DIR="1kgp_v5/EAS_filtered"
 REF_DIR_MSAV="1kgp_v5/Minimac_ReHap"
 MAP_DIR="/SATA2TB/Taiwan_Biobank/Tools/Eagle_v2.4.1/tables"
 
-OUT_DIR="Phased_Impute_VCF"
+
+OUT_DIR="Phased_Impute_VCF/Phased"
 LOG_DIR="${OUT_DIR}/logs"
 
 EAGLE="../../Tools/Eagle_v2.4.1/eagle"

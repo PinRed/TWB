@@ -11,7 +11,7 @@ ARRAY="TWB2"
 
 REF_DIR_MSAV="1kgp_v5/Minimac_ReHap"
 
-OUT_DIR="Phased_Impute_VCF"
+OUT_DIR="Phased_Impute_VCF/Imputed"
 LOG_DIR="${OUT_DIR}/logs"
 
 MINIMAC4="minimac4"

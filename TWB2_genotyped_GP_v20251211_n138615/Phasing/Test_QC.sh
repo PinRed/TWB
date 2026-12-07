@@ -85,7 +85,7 @@ fail_step() {
 
 # ==========================================
 # Step 5: Final QC
-# INFO/R2 > 0.6
+# INFO/R2 > 0.7
 # MAF > 0.005
 # ==========================================
 
@@ -118,7 +118,7 @@ echo "Variants before QC: $N_BEFORE"
 # Filter by imputation quality and MAF
 # MAF = min(AF, 1-AF)
 if ! bcftools view \
-    -i 'INFO/R2>0.6 && INFO/AF>0.001 && INFO/AF<0.999' \
+    -i 'INFO/R2>0.7 && INFO/AF>0.005 && INFO/AF<0.995' \
     -Oz \
     -o "$QC_OUT" \
     "$IMPUTE_VCF" \
@@ -151,7 +151,7 @@ RETENTION=$(awk -v a="$N_AFTER" -v b="$N_BEFORE" \
     echo "TWB2 Imputation Final QC"
     echo "=================================="
     echo "Chromosome: chr${CHR}"
-    echo "INFO/R2 threshold: > 0.6"
+    echo "INFO/R2 threshold: > 0.7"
     echo "MAF threshold: > 0.005"
     echo "Variants before QC: $N_BEFORE"
     echo "Variants after QC: $N_AFTER"
