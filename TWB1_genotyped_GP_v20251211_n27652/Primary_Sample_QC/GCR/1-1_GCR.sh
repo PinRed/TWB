@@ -15,6 +15,7 @@
 
 PREFIX="../../TWB1.hg19.GP.20251211"
 # TWB 1 Batch sample missing rate 
+mkdir -p Missing 
 for BATCH in {1..14}; do
     KEEP="../../Sample_Batch/TWB1_B${BATCH}_samples.keep"
 

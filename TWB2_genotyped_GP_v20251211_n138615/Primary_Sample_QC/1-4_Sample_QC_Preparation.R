@@ -1,5 +1,7 @@
 # ==== TWB_Batch 檔案 (用於plink QC) ====
-
+library(dplyr)
+library(readxl)
+library(purrr)
 ## ==== TWB2 ====
 path = "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615"
 setwd(path)
@@ -67,40 +69,51 @@ for (b in batchs){
 
 # ==== Batch GCP < 95的的 sample 彙整為 {ARRAY}_S01_GCR_exclude.txt ====
 ## ==== TWB2 ====
-library(dplyr)
-library(purrr)
-
-path2 = "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Genotype_Call_Rate"
-setwd(path2)
+path_GCR = "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Primary_Sample_QC/GCR"
+setwd(path_GCR)
 
 # List All .smiss files
+array <- "TWB2"
+gcr_dir <- file.path(path_GCR)
 smiss_files <- list.files(
-  path = path,
+  file.path(gcr_dir, "Missing"),
   pattern = "\\.smiss$",
   full.names = TRUE
 )
-head(smiss_files)
 
-filter_list <- list()
-
-for (f in smiss_files) {
-  TWB2_GCR <- read.table(f, header = FALSE)
-  
-  Filter_Sample <- TWB2_GCR %>%
-    filter((1 - V6) < 0.95) %>%
-    select(V1, V2)
-  
-  filter_list[[f]] <- Filter_Sample
+if (!length(smiss_files)) {
+  stop("No .smiss files found in ", file.path(gcr_dir, "Missing"))
 }
 
-exclude_samples <- bind_rows(filter_list) %>% distinct()
+failed_samples <- lapply(smiss_files, function(file) {
+  report <- read.delim(
+    file,
+    comment.char = "",
+    check.names = FALSE,
+    colClasses = "character"
+  )
+  names(report) <- sub("^#", "", names(report))
 
+  required <- c("FID", "IID", "F_MISS")
+  if (!all(required %in% names(report))) {
+    stop("Missing required .smiss columns in ", file)
+  }
+
+  missing_rate <- as.numeric(report$F_MISS)
+  if (anyNA(missing_rate)) {
+    stop("Invalid F_MISS value in ", file)
+  }
+
+  report[missing_rate > 0.05, c("FID", "IID"), drop = FALSE]
+})
+
+exclude_samples <- unique(do.call(rbind, failed_samples))
 write.table(
-  exclude_samples, 
-  file = "TWB2_S01_GCR_exclude.txt", 
-  row.names = FALSE, 
-  col.names = FALSE, 
-  quote = FALSE, 
+  exclude_samples,
+  file = file.path(gcr_dir, paste0(array, "_S01_GCR_exclude.txt")),
+  row.names = FALSE,
+  col.names = FALSE,
+  quote = FALSE,
   sep = "\t"
 )
 

@@ -1,8 +1,10 @@
 # ==== TWB_Batch 檔案 (用於plink QC) ====
 ## ==== TWB1 Sample ====
 library(dplyr)
+library(readxl)
+library(purrr)
 
-path = "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652"
+path = "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/Primary_Sample_QC"
 setwd(path)
 
 # 建立存放Sample Batch 的資料夾
@@ -42,9 +44,7 @@ for (b in Batch){
 
 
 # SNPs Batch
-library(readxl)
-path = "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652"
-setwd(path)
+
 
 TWB1_BR <- data.frame(read_excel("/SATA2TB/Taiwan_Biobank/Data_supply/TWB1_BatchRecommended_na35v2_20180917.xlsx", sheet = 1))
 # Catch bim SNPs
@@ -83,39 +83,51 @@ for (b in batchs){
 
 # ==== Batch GCP < 95的的 sample 彙整為 {ARRAY}_S01_GCR_exclude.txt ====
 ## ==== TWB1 ====
-path1 = "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/Genotype_Call_Rate"
-setwd(path1)
+path_GCR = "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/Primary_Sample_QC/GCR"
+setwd(path_GCR)
 
 # List All .smiss files
-library(dplyr)
-library(purrr)
-
+array <- "TWB1"
+gcr_dir <- file.path(path_GCR)
 smiss_files <- list.files(
-  path = path,
+  file.path(gcr_dir, "Missing"),
   pattern = "\\.smiss$",
   full.names = TRUE
 )
 
-filter_list <- list()
-
-for (f in smiss_files) {
-  TWB1_GCR <- read.table(f, header = FALSE)
-  
-  Filter_Sample <- TWB1_GCR %>%
-    filter((1 - V6) < 0.95) %>%
-    select(V1, V2)
-  
-  filter_list[[f]] <- Filter_Sample
+if (!length(smiss_files)) {
+  stop("No .smiss files found in ", file.path(gcr_dir, "Missing"))
 }
 
-exclude_samples <- bind_rows(filter_list) %>% distinct()
+failed_samples <- lapply(smiss_files, function(file) {
+  report <- read.delim(
+    file,
+    comment.char = "",
+    check.names = FALSE,
+    colClasses = "character"
+  )
+  names(report) <- sub("^#", "", names(report))
 
+  required <- c("FID", "IID", "F_MISS")
+  if (!all(required %in% names(report))) {
+    stop("Missing required .smiss columns in ", file)
+  }
+
+  missing_rate <- as.numeric(report$F_MISS)
+  if (anyNA(missing_rate)) {
+    stop("Invalid F_MISS value in ", file)
+  }
+
+  report[missing_rate > 0.05, c("FID", "IID"), drop = FALSE]
+})
+
+exclude_samples <- unique(do.call(rbind, failed_samples))
 write.table(
-  exclude_samples, 
-  file = "TWB1_S01_GCR_exclude.txt", 
-  row.names = FALSE, 
-  col.names = FALSE, 
-  quote = FALSE, 
+  exclude_samples,
+  file = file.path(gcr_dir, paste0(array, "_S01_GCR_exclude.txt")),
+  row.names = FALSE,
+  col.names = FALSE,
+  quote = FALSE,
   sep = "\t"
 )
 

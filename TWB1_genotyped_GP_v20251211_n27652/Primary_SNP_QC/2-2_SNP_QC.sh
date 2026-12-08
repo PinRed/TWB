@@ -25,7 +25,7 @@ plink2 --bfile ../Primary_Sample_QC/${ARRAY}_S03_QC \
 
 plink2 --bfile ${ARRAY}_S03_QC_PSNPQC01_structural --freq --out "${ARRAY}_PSNPQC02_freq"
 
-awk 'NR > 1 && NF >= 5 && ($5 == 0 || $5 == 1) {print $2}' \
+awk 'NR > 1 && NF >= 6 && ($6 == 0 || $6 == 1) {print $2}' \
   "${ARRAY}_PSNPQC02_freq.afreq" \
   > "${ARRAY}_PSNPQC02_monomorphic.snplist"
   
