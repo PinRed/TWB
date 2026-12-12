@@ -8,12 +8,11 @@ set -Eeuo pipefail
 # ==========================================
 
 ARRAY="TWB1"
-
-REF_DIR_MSAV="1kgp_v5/Minimac_ReHap"
-
 TWB2_DIR="../../TWB2_genotyped_GP_v20251211_n138615/Phasing"
-INPUT_DIR="${TWB2_DIR}/Phased_Impute_VCF/Phased"
-OUT_DIR="${TWB2_DIR}/Phased_Impute_VCF/Imputed"
+REF_DIR_MSAV="${TWB2_DIR}/1kgp_v5/Minimac_ReHap"
+
+INPUT_DIR="Phased_Impute_VCF/Phased"
+OUT_DIR="Phased_Impute_VCF/Imputed"
 LOG_DIR="${OUT_DIR}/logs"
 
 MINIMAC4="minimac4"
