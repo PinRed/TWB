@@ -1,8 +1,8 @@
 library(Rsamtools)
 
-# Read 1000G Phase 3 GRCh37 SNP reference
+# Read 1000G Phase 3 GRCh38 SNP reference
 phase3_1kgp <- read.table(
-  "/SATA2TB/Taiwan_Biobank/1kGP_SGDP_prep/1kgp/reference/1000G_Phase3_GRCh37_SNP.tsv",
+  "/SATA2TB/Taiwan_Biobank/1kGP_SGDP_prep/1kgp/reference/1000G_Phase3_GRCh38_SNP.tsv",
   header = FALSE,
   stringsAsFactors = FALSE,
   col.names = c("CHR", "BP", "GD", "REF", "ALT")
@@ -11,8 +11,8 @@ phase3_1kgp <- read.table(
 phase3_1kgp$CHR <- as.character(phase3_1kgp$CHR)
 phase3_1kgp$BP  <- as.integer(phase3_1kgp$BP)
 
-# GRCh37.fa
-ref_fa <- "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/SNP_QC/GRCh37_genome.fa"
+# GRCh38.fa
+ref_fa <- "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/SNP_QC/GRCh38_genome.fa"
 fa <- FaFile(ref_fa)
 open(fa)
 
@@ -21,11 +21,11 @@ fasta_chromosomes <- as.character(seqnames(fai))
 
 setwd("/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/SNP_QC")
 ARRAY <- "TWB1"
-input_prefix <- paste0(ARRAY, "_F_SNPQC05_clean")
-dir <- "SNP_QC_FILE/"
+input_prefix <- paste0(ARRAY, "_GRCh38_SNPQC05_clean")
+dir <- "SNP_QC_FILE/Liftover_GRCh38/"
 input_file <- paste0(dir,input_prefix)
 ref_fa <- "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/SNP_QC/GRCh38_genome.fa"
-out_prefix <- paste0(ARRAY, "_F_SNPQC06")
+out_prefix <- paste0(ARRAY, "_GRCh38_SNPQC05_clean")
 out_dir = "Harmonization/"
 out_file <- paste0(out_dir,out_prefix)
 bim_file <- paste0(input_file, ".bim")

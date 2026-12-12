@@ -1,7 +1,14 @@
 # Combine Sex and HET QC results to remove samples failing either check
 ARRAY=TWB1
 
-awk "./Sex/"${ARRAY}"_S02_sex.problems.txt" "./HET/"${ARRAY}"_batch_remove_samples_het.txt" | unique | sort -u  > ${ARRAY}_QC_sex_het.txt
+sex="./Sex/${ARRAY}_S02_sex.problems.txt"
+het="./HET/${ARRAY}_batch_remove_samples_het.txt"
+exclude="${ARRAY}_QC_sex_het.txt"
+
+awk 'NF {
+    if (NF != 2) { print "Invalid FID/IID row: " FILENAME ":" FNR > "/dev/stderr"; exit 1 }
+    print $1, $2
+}' "$sex" "$het" | LC_ALL=C sort -u > "$exclude"
 
 ######################
 # After GCR QC, do Sex check and het QC

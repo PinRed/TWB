@@ -13,8 +13,6 @@ plink2 \
   --make-bed \
   --out "${OUTDIR}${ARRAY}_F_SNPQC05_clean"
 
-rm -rf SNP_QC_temp/
-
 mkdir -p Freq
 OUT="Freq/"
 
@@ -46,3 +44,6 @@ plink \
   --bfile "${OUTDIR}${ARRAY}_F_SNPQC05_clean" \
   --freq \
   --out "${OUT}TWB_freq"
+
+rm -rf SNP_QC_temp/ \
+  "${ARRAY}_F_SNPQC05_batch_effect"/B{0001..0153}

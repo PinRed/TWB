@@ -3,12 +3,12 @@ set -euo pipefail
 
 # =================== Paths ========================
 ARRAY="TWB1"
-INPUT_DIR="SNP_QC_FILE"
+INPUT_DIR="SNP_QC_FILE/Liftover_GRCh38"
 HARM_DIR="Harmonization"
-BFILE="${INPUT_DIR}/${ARRAY}_F_SNPQC05_clean"
+BFILE="${INPUT_DIR}/${ARRAY}_GRCh38_SNPQC05_clean"
 
-# hg19 reference FASTA（請修改為實際路徑）
-REF_FA="GRCh37_genome.fa"
+# hg38 reference FASTA
+REF_FA=${FA38:-../../TWB2_genotyped_GP_v20251211_n138615/SNP_QC/GRCh38_genome.fa}
 
 # SNP QC lists
 EXCLUDE="${HARM_DIR}/approved_exclude.ids"
@@ -91,7 +91,7 @@ fi
 
 # =================== Step 4: Reference assignment ========================
 
-echo "Step 4: Assign REF allele from hg19 FASTA"
+echo "Step 4: Assign REF allele from hg38 FASTA"
 
 plink2 \
     --pfile "$FLIPPED" \
@@ -137,7 +137,7 @@ echo "========== Step 6: Build validated VCF =========="
 VCF_DIR="${HARM_DIR}/Validated_VCF"
 mkdir -p "$VCF_DIR"
 
-# TWB1: GRCh37, chromosome 1-22
+# TWB1: GRCh38, chromosome 1-22
 # Pilot: CHROMS=(20)
 # All chromosomes:
 CHROMS=($(seq 1 22))
@@ -225,7 +225,7 @@ for CHR in "${CHROMS[@]}"; do
     FINAL="${PREFIX}.vcf.gz"
 
     # --------------------------------------------------------
-    # 9.1 Check chromosome exists in GRCh37 FASTA
+    # 9.1 Check chromosome exists in GRCh38 FASTA
     # --------------------------------------------------------
 
     awk -v c="$CHR" '$1==c {found=1}
@@ -333,7 +333,7 @@ for CHR in "${CHROMS[@]}"; do
     fi
 
     # --------------------------------------------------------
-    # 9.7 REF validation against GRCh37 FASTA
+    # 9.7 REF validation against GRCh38 FASTA
     # --------------------------------------------------------
 
     echo "[6/7] REF validation"
@@ -361,7 +361,7 @@ for CHR in "${CHROMS[@]}"; do
 
     printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" \
         "$ARRAY" \
-        "GRCh37" \
+        "GRCh38" \
         "$CHR" \
         "$SAMPLE_N" \
         "$IID_SHA256" \
@@ -392,7 +392,7 @@ echo "VCF VALIDATION COMPLETED"
 echo "========================================"
 
 echo "Array: ${ARRAY}"
-echo "Build: GRCh37"
+echo "Build: GRCh38"
 echo "Chromosomes: ${CHROMS[*]}"
 echo "Sample N: ${SAMPLE_N}"
 echo "Manifest: ${MANIFEST}"
@@ -414,3 +414,25 @@ done
 
 echo "Removing temporary directories"
 rm -rf "${VCF_DIR}"
+
+
+# ============================================================
+# Change chromosome name in VCF (1 -> chr1)
+# ===========================================================
+
+cd "${OUTPUT_VCF_DIR}"
+for CHR in "${CHROMS[@]}"; do
+    TARGET_VCF="${ARRAY}_chr${CHR}.vcf.gz"
+    OUTPUT_VCF="${ARRAY}_chr${CHR}_chrname.vcf.gz"
+
+    echo "Change chromosome ${CHR}"
+    bcftools annotate \
+        --rename-chrs <(echo -e "${CHR}\tchr${CHR}") \
+        "$TARGET_VCF" \
+        -Oz \
+        -o "$OUTPUT_VCF"
+    
+    rm -rf ${TARGET_VCF}
+    mv "$OUTPUT_VCF" "$TARGET_VCF"
+    bcftools index -f -t "$TARGET_VCF"
+done
