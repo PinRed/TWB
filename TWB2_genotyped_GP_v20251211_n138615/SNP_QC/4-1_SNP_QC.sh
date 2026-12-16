@@ -69,8 +69,9 @@ plink \
 # MAF is column 5.
 ############################################################
 
-awk 'NR > 1 && $5 != "NA" && ($5 + 0) == 0 { print $2 }'\
- "${OUTDIR}/${ARRAY}_F_SNPQC03_freq.frq" \
+awk '
+    NR > 1 && NF == 6 && $5 == 0 { print $2 }
+' "${OUTDIR}/${ARRAY}_F_SNPQC03_freq.frq" \
   > "${OUTDIR}/${ARRAY}_F_SNPQC03_monomorphic.exclude"
 
 printf "Monomorphic SNPs (MAF = 0) excluded: %d\n" \
@@ -102,8 +103,15 @@ plink \
 ############################################################
 
 awk '
-    NR > 1 && $3 == "ALL" && $9 != "NA" && ($9 + 0) < 1e-6 {
-        print $2
+    NR > 1 && NF == 9 && ($3 == "ALL" || $3 == "ALL(NP)" || $3 == "ALL(QT)") {
+        n++
+        if ($9 != "NA" && $9 < 1e-6) print $2
+    }
+    END {
+        if (!n) {
+            print "ERROR: No overall HWE rows. Check the PLINK .hwe file." > "/dev/stderr"
+            exit 1
+        }
     }
 ' "${OUTDIR}/${ARRAY}_F_SNPQC04_hwe_stats.hwe" \
   | sort -u \
