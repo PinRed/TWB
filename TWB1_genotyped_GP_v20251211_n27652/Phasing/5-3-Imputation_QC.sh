@@ -8,19 +8,8 @@ set -Eeuo pipefail
 
 ARRAY="TWB1"
 
-INPUT_DIR="../SNP_QC/Harmonization/VCF_Files"
-TWB2_DIR="../../TWB2_genotyped_GP_v20251211_n138615/Phasing"
-REF_DIR="${TWB2_DIR}/1kgp_v5/EAS_filtered"
-REF_DIR_MSAV="${TWB2_DIR}/1kgp_v5/Minimac_ReHap"
-MAP_DIR="/SATA2TB/Taiwan_Biobank/Tools/Eagle_v2.4.1/tables"
-
-OUT_DIR="Phased_Impute_VCF"
+OUT_DIR="Phased_Impute_VCF/Imputed"
 LOG_DIR="${OUT_DIR}/logs"
-
-EAGLE="../../Tools/Eagle_v2.4.1/eagle"
-MINIMAC4="minimac4"
-
-THREADS=24
 
 
 FAILED_FILE="${LOG_DIR}/failed_QC_chr.txt"
@@ -67,21 +56,8 @@ fail_step() {
 
 for CHR in {1..22}; do
 
-    INPUT="${INPUT_DIR}/${ARRAY}_chr${CHR}.vcf.gz"
-
-    REF_VCF="${REF_DIR}/chr${CHR}.EAS.vcf.gz"
-    REF_MSAV="${REF_DIR_MSAV}/chr${CHR}.EAS.msav"
-
-    MAP="${MAP_DIR}/genetic_map_hg38_withX.txt.gz"
-
-    PHASE_OUT="${OUT_DIR}/${ARRAY}_chr${CHR}_phased"
-    PHASE_VCF="${PHASE_OUT}.vcf.gz"
-
     IMPUTE_OUT="${OUT_DIR}/${ARRAY}_chr${CHR}_imputed"
     IMPUTE_VCF="${IMPUTE_OUT}.dose.vcf.gz"
-
-    PHASE_LOG="${LOG_DIR}/chr${CHR}.phase.resource.log"
-    IMPUTE_LOG="${LOG_DIR}/chr${CHR}.impute.resource.log"
 
     # ==========================================
     # Step 5: Final QC
