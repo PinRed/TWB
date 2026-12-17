@@ -119,7 +119,7 @@ write.table(
 
 # ==== View Sex check ====
 ## ==== TWB2 ====
-TWB2_sex <- read.table("/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Primary_Sample_QC/Sex/TWB2_S02_sex_v2.sexcheck")
+TWB2_sex <- read.table("/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Primary_Sample_QC/Sex/TWB2_S02_sex.sexcheck")
 table(TWB2_sex$V4)
 
 mismatch_or_na <- TWB2_sex[

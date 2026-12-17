@@ -15,7 +15,7 @@
 
 ## ================== TWB2 ============================
 setwd("/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Primary_SNP_QC")
-TWB2_bim <- "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Primary_SNP_QC/TWB2_S03_QC.bim"
+TWB2_bim <- "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Primary_Sample_QC/TWB2_S03_QC.bim"
 
 # Read bim file
 bim <- read.table(TWB2_bim, header=FALSE, stringsAsFactors=FALSE,
