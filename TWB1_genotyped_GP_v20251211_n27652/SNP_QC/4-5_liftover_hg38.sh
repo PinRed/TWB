@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 set -euo pipefail
-
+umask 000
 # TWB1 hg19 轉 hg38
 # Tools: UCSC liftOver, PLINK 1.9
 

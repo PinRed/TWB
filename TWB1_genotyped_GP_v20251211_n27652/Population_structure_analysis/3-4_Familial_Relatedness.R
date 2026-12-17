@@ -43,23 +43,7 @@ write.table(
 )
 
 
-### ============ 1. Read KING output ============
-
-
-KINGmat <- kingToMatrix(
-  "TWB1_relatedness_deg2plus.king",
-  estimator = "Kinship",
-  verbose = TRUE
-)
-
-# 4042
-cat("KING matrix dimensions:",
-    paste(dim(KINGmat), collapse = " x "), "\n")
-
-cat("Non-zero entries:",
-    Matrix::nnzero(KINGmat), "\n")
-
-### ============ 2. Read genotype ============
+### ============ 1. Read genotype ============
 
 snpgdsBED2GDS(bed.fn = "TWB1_S04_ldpruned.bed", bim.fn = "TWB1_S04_ldpruned.bim", fam.fn = "TWB1_S04_ldpruned.fam", out.gdsfn = "TWB1_S04_ldpruned.gds")
 
@@ -68,10 +52,24 @@ geno <- GdsGenotypeReader(
 )
 
 genoData <- GenotypeData(geno)
-geno.ids <- getScanID(genoData)
+geno.ids <- as.character(getScanID(genoData))
 
 rm(geno)
 
+### ============ 2. Read KING output ============
+
+KINGmat <- kingToMatrix(
+  "TWB1_relatedness_deg2plus.king",
+  estimator = "Kinship",
+  verbose = TRUE
+)
+
+
+cat("KING matrix dimensions:",
+    paste(dim(KINGmat), collapse = " x "), "\n")
+
+cat("Non-zero entries:",
+    Matrix::nnzero(KINGmat), "\n")
 
 ### ============ 3. Check sample IDs ============
 

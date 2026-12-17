@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 mkdir -p SNP_QC_FILE
-
+umask 000
 ARRAY=TWB2
 Input_BFILE="SNP_QC_temp/${ARRAY}_F_SNPQC04_hwe"
 Exclude_SNPs="TWB2_F_SNPQC05_batch_effect/problematic_variants_to_exclude.txt"
@@ -14,6 +14,7 @@ plink2 \
   --out "${OUTDIR}${ARRAY}_F_SNPQC05_clean"
 
 mkdir -p Freq
+mkdir -p Harmonization
 OUT="Freq/"
 
 META="/SATA2TB/Taiwan_Biobank/1kGP_SGDP_prep/metadata/igsr_samples.tsv"

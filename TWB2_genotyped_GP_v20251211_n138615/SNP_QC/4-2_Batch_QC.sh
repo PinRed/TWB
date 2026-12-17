@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-
+umask 000
 ############################################################
 # F-SNPQC-05
 # Within-array batch-effect SNP QC

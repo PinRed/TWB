@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 mkdir -p SNP_QC_FILE
-
+umask 000
 ARRAY=TWB1
 Input_BFILE="SNP_QC_temp/${ARRAY}_F_SNPQC04_hwe"
 Exclude_SNPs="TWB1_F_SNPQC05_batch_effect/problematic_variants_to_exclude.txt"

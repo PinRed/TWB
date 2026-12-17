@@ -20,7 +20,6 @@
 library(GENESIS)
 library(GWASTools)
 library(SNPRelate)
-library(Matrix)
 
 ## ======== TWB2 ========
 path2 = "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Population_structure_analysis"
@@ -47,24 +46,7 @@ write.table(
   col.names = TRUE
 )
 
-
-### ============ 1. Read KING output ============
-
-
-# 38,920 samples
-KINGmat <- kingToMatrix(
-  "TWB2_relatedness_deg2plus.king",
-  estimator = "Kinship",
-  verbose = TRUE
-)
-
-cat("KING matrix dimensions:",
-    paste(dim(KINGmat), collapse = " x "), "\n")
-
-cat("Non-zero entries:",
-    Matrix::nnzero(KINGmat), "\n")
-
-### ============ 2. Read genotype ============
+### ============ 1. Read genotype ============
 
 snpgdsBED2GDS(bed.fn = "TWB2_S04_ldpruned.bed", bim.fn = "TWB2_S04_ldpruned.bim", fam.fn = "TWB2_S04_ldpruned.fam", out.gdsfn = "TWB2_S04_ldpruned.gds")
 
@@ -73,10 +55,25 @@ geno <- GdsGenotypeReader(
 )
 
 genoData <- GenotypeData(geno)
-geno.ids <- getScanID(genoData)
+geno.ids <- as.character(getScanID(genoData))
 
 rm(geno)
 
+### ============ 2. Read KING output ============
+
+# 38,920 samples
+KINGmat <- kingToMatrix(
+  "TWB2_relatedness_deg2plus.king",
+  estimator = "Kinship",
+  sample.include = geno.ids,
+  verbose = TRUE
+)
+
+cat("KING matrix dimensions:",
+    paste(dim(KINGmat), collapse = " x "), "\n")
+
+cat("Non-zero entries:",
+    Matrix::nnzero(KINGmat), "\n")
 
 ### ============ 3. Check sample IDs ============
 

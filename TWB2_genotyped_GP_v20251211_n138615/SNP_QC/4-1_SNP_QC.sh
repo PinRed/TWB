@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
+umask 000
 ############################################################
 # F-SNPQC-01 to F-SNPQC-04
 #
@@ -22,7 +22,7 @@ set -euo pipefail
 ARRAY="TWB2"
 
 INPUT="../Primary_SNP_QC/${ARRAY}_S03_all_QC_clean"
-FINAL_SAMPLES="../Population_structure_analysis/${ARRAY}_unrelated_keep.id"
+FINAL_SAMPLES="../Population_structure_analysis/${ARRAY}_EAS.id"
 OUTDIR="SNP_QC_temp"
 
 mkdir -p "${OUTDIR}"

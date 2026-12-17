@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-
+umask 000
 # =================== Paths ========================
 ARRAY="TWB1"
 INPUT_DIR="SNP_QC_FILE/Liftover_GRCh38"
