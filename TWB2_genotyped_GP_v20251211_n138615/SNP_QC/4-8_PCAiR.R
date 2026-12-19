@@ -3,7 +3,7 @@
 # Pipeline Step: Familial relatedness / highly similar genomes
 # Target Dataset: TWB2 cohort
 # Inputs:
-#   - TWB2_S04_ldpruned.{bed,bim,fam}: LD-pruned genotype data for relatedness check
+#   - TWB2_F_SNPQC05_ldpruned.{bed,bim,fam}: LD-pruned genotype data for relatedness check
 #   - TWB2_relatedness_deg2plus.kin0: KING relatedness check results for 2nd degree relatives
 # Outputs:
 #   - TWB2.PCAiR.tsv: PCA results from PC-AiR
@@ -48,7 +48,7 @@ write.table(
 
 ### ============ 1. Read genotype ============
 
-snpgdsBED2GDS(bed.fn = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.bed", bim.fn = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.bim", fam.fn = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.fam", out.gdsfn = "TWB2_S04_ldpruned.gds")
+snpgdsBED2GDS(bed.fn = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.bed", bim.fn = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.bim", fam.fn = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.fam", out.gdsfn = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.gds")
 
 geno <- GdsGenotypeReader(
   filename = "PCAiR_FILE/TWB2_SNPQC05_ldpruned.gds"

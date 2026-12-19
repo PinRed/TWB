@@ -1,5 +1,6 @@
 #!/bin/bash
 set -Eeuo pipefail
+umask 000
 
 # ==========================================
 # TWB2 Eagle2 + Minimac4
@@ -15,6 +16,8 @@ REF_DIR="1kgp_v5/EAS_filtered"
 REF_DIR_MSAV="1kgp_v5/Minimac_ReHap"
 MAP_DIR="/SATA2TB/Taiwan_Biobank/Tools/Eagle_v2.4.1/tables"
 
+PHASE_DIR="Phased_Impute_VCF/Phased"
+IMPUTATION_DIR="Phased_Impute_VCF/Imputed"
 OUT_DIR="Phased_Impute_VCF"
 LOG_DIR="${OUT_DIR}/logs"
 
@@ -44,10 +47,10 @@ REF_MSAV="${REF_DIR_MSAV}/chr${CHR}.EAS.msav"
 
 MAP="${MAP_DIR}/genetic_map_hg38_withX.txt.gz"
 
-PHASE_OUT="${OUT_DIR}/${ARRAY}_chr${CHR}_phased"
+PHASE_OUT="${PHASE_DIR}/${ARRAY}_chr${CHR}_phased"
 PHASE_VCF="${PHASE_OUT}.vcf.gz"
 
-IMPUTE_OUT="${OUT_DIR}/${ARRAY}_chr${CHR}_imputed"
+IMPUTE_OUT="${IMPUTATION_DIR}/${ARRAY}_chr${CHR}_imputed"
 IMPUTE_VCF="${IMPUTE_OUT}.dose.vcf.gz"
 
 PHASE_LOG="${LOG_DIR}/chr${CHR}.phase.resource.log"
@@ -97,12 +100,12 @@ echo "=================================="
 # Step 0: Input validation
 # ==========================================
 
-for file in "$INPUT" "$REF_VCF" "$REF_MSAV" "$MAP"; do
-    if [[ ! -s "$file" ]]; then
-        echo "Missing input: $file"
-        fail_step "input_validation"
-    fi
-done
+# for file in "$INPUT" "$REF_VCF" "$REF_MSAV" "$MAP"; do
+#     if [[ ! -s "$file" ]]; then
+#         echo "Missing input: $file"
+#         fail_step "input_validation"
+#     fi
+# done
 
 # ==========================================
 # Step 1: Eagle2 Phasing
@@ -202,8 +205,6 @@ if [[ ! -s "$IMPUTE_VCF" ]] ||
 
     fail_step "imputation_output" "$IMPUTE_LOG"
 fi
-
-
 
 
 # ==========================================

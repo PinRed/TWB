@@ -1,14 +1,14 @@
 #!/bin/bash
 # ===============================================================================
 # Pipeline Step: Familial relatedness / highly similar genomes
-# Target Dataset: TWB2 cohort
+# Target Dataset: TWB1 cohort
 # Inputs:
-#   - TWB2_S04_ldpruned.{bed,bim,fam}: LD-pruned genotype data for relatedness check
-#   - TWB2_relatedness_deg2plus.kin0: KING relatedness check results for 2nd degree relatives
+#   - TWB1_S04_ldpruned.{bed,bim,fam}: LD-pruned genotype data for relatedness check
+#   - TWB1_relatedness_deg2plus.kin0: KING relatedness check results for 2nd degree relatives
 # Outputs:
-#   - TWB2.PCAiR.tsv: PCA results from PC-AiR
-#   - TWB2.relatedsamples.tsv: List of related samples identified by PC-AiR
-#   - TWB2.unrelatedsamples.tsv: List of unrelated samples identified by PC-AiR
+#   - TWB1.PCAiR.tsv: PCA results from PC-AiR
+#   - TWB1.relatedsamples.tsv: List of related samples identified by PC-AiR
+#   - TWB1.unrelatedsamples.tsv: List of unrelated samples identified by PC-AiR
 # Workflow:
 #   1. Read KING output and convert to matrix format(.gds)
 #   2. Check sample IDs and reorder KING matrix to match genotype data
@@ -21,8 +21,8 @@ library(GENESIS)
 library(GWASTools)
 library(SNPRelate)
 
-## ======== TWB2 ========
-path2 = "/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/Population_structure_analysis"
+## ======== TWB1 ========
+path2 = "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/SNP_QC"
 setwd(path2)
 
 
@@ -30,7 +30,7 @@ setwd(path2)
 ### ============ 轉換KingToMatrix格式 ============
 
 kin <- read.table(
-  "TWB2_relatedness_deg2plus.kin0",
+  "PCAiR_FILE/TWB1_relatedness_deg2plus.kin0",
   header = TRUE,
   comment.char = "",
   stringsAsFactors = FALSE
@@ -39,7 +39,7 @@ colnames(kin)[1:4] <- c("ID1", "ID2", "NSNP", "Kinship")
 
 write.table(
   kin,
-  "TWB2_relatedness_deg2plus.king",
+  "PCAiR_FILE/TWB1_relatedness_deg2plus.king",
   sep = "\t",
   quote = FALSE,
   row.names = FALSE,
@@ -48,10 +48,10 @@ write.table(
 
 ### ============ 1. Read genotype ============
 
-snpgdsBED2GDS(bed.fn = "TWB2_S04_ldpruned.bed", bim.fn = "TWB2_S04_ldpruned.bim", fam.fn = "TWB2_S04_ldpruned.fam", out.gdsfn = "TWB2_S04_ldpruned.gds")
+snpgdsBED2GDS(bed.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.bed", bim.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.bim", fam.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.fam", out.gdsfn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.gds")
 
 geno <- GdsGenotypeReader(
-  filename = "TWB2_S04_ldpruned.gds"
+  filename = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.gds"
 )
 
 genoData <- GenotypeData(geno)
@@ -63,7 +63,7 @@ rm(geno)
 
 # 38,920 samples
 KINGmat <- kingToMatrix(
-  "TWB2_relatedness_deg2plus.king",
+  "PCAiR_FILE/TWB1_relatedness_deg2plus.king",
   estimator = "Kinship",
   sample.include = geno.ids,
   verbose = TRUE
@@ -123,7 +123,7 @@ colnames(mypcair$vectors) <-
 
 write.table(
   mypcair$vectors,
-  file = "TWB2.PCAiR.tsv",
+  file = "TWB1.PCAiR.tsv",
   col.names = NA,
   row.names = TRUE,
   sep = "\t",
@@ -132,7 +132,7 @@ write.table(
 
 write.table(
   mypcair$rels,
-  file = "TWB2.relatedsamples.tsv",
+  file = "TWB1.relatedsamples.tsv",
   col.names = TRUE,
   row.names = FALSE,
   sep = "\t",
@@ -141,7 +141,7 @@ write.table(
 
 write.table(
   mypcair$unrels,
-  file = "TWB2.unrelatedsamples.tsv",
+  file = "TWB1.unrelatedsamples.tsv",
   col.names = TRUE,
   row.names = FALSE,
   sep = "\t",

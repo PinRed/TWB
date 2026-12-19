@@ -3,12 +3,12 @@
 # Pipeline Step: TWB2 Familial Relatedness Check
 # Target Dataset: TWB2 cohort
 # Inputs:
-#   - TWB2_S03_all_QC_clean.{bed,bim,fam} (TWB2 dataset after SNP QC)
+#   - TWB2_F_SNPQC05_clean.{bed,bim,fam} (TWB2 dataset after SNP QC)
 # Outputs:
-#   - TWB2_S04_qc.{bed,bim,fam} (TWB2 dataset after QC for relatedness check)
-#   - TWB2_S04_prune.{bed,bim,fam} (TWB2 dataset after LD pruning)
-#   - TWB2_S04_duplicate.kin0 (KING duplicate check results)
-#   - TWB2_relatedness_deg2plus.kin0 (KING relatedness check results for 2nd degree relatives)
+#   - TWB2_F_SNPQC05_qc.{bed,bim,fam} (TWB2 dataset after QC for relatedness check)
+#   - TWB2_F_SNPQC05_prune.{bed,bim,fam} (TWB2 dataset after LD pruning)
+#   - TWB2_F_SNPQC05_duplicate.kin0 (KING duplicate check results)
+#   - TWB2_F_SNPQC05_relatedness_deg2plus.kin0 (KING relatedness check results for 2nd degree relatives)
 # Workflow:
 #   1. Perform QC on the dataset for relatedness check missingness > 0.01 and  MAF > 0.05
 #   2. Perform LD pruning to reduce SNP redundancy 5000kb 1 0.2

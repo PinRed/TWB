@@ -251,3 +251,17 @@ comm -12 list_a.txt list_b.txt > intersect_snps.id
 
 # 3. 清除暫存檔
 rm -f list_a.txt list_b.txt
+
+####################################################
+# Convert intersecting SNP IDs to CHR:POS:REF:ALT
+####################################################
+
+awk '
+    FILENAME == ARGV[1] {ids[$1]=1; next}
+    $2 in ids {print $1 ":" $4 ":" $6 ":" $5}
+' intersect_snps.id \
+  ../Primary_SNP_QC/TWB2_S03_all_QC_clean.bim \
+  | sort -u > intersect_snps_chrpos_refalt.id
+
+echo "Original SNP count: $(wc -l < intersect_snps.id)"
+echo "Converted SNP count: $(wc -l < intersect_snps_chrpos_refalt.id)"
