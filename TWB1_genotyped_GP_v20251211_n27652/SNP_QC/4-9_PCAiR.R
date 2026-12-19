@@ -4,7 +4,7 @@
 # Target Dataset: TWB1 cohort
 # Inputs:
 #   - TWB1_S04_ldpruned.{bed,bim,fam}: LD-pruned genotype data for relatedness check
-#   - TWB1_relatedness_deg2plus.kin0: KING relatedness check results for 2nd degree relatives
+#   - TWB1_hg38_relatedness_deg2plus.kin0: KING relatedness check results for 2nd degree relatives
 # Outputs:
 #   - TWB1.PCAiR.tsv: PCA results from PC-AiR
 #   - TWB1.relatedsamples.tsv: List of related samples identified by PC-AiR
@@ -30,7 +30,7 @@ setwd(path2)
 ### ============ 轉換KingToMatrix格式 ============
 
 kin <- read.table(
-  "PCAiR_FILE/TWB1_relatedness_deg2plus.kin0",
+  "PCAiR_FILE/TWB1_hg38_relatedness_deg2plus.kin0",
   header = TRUE,
   comment.char = "",
   stringsAsFactors = FALSE
@@ -39,7 +39,7 @@ colnames(kin)[1:4] <- c("ID1", "ID2", "NSNP", "Kinship")
 
 write.table(
   kin,
-  "PCAiR_FILE/TWB1_relatedness_deg2plus.king",
+  "PCAiR_FILE/TWB1_hg38_relatedness_deg2plus.king",
   sep = "\t",
   quote = FALSE,
   row.names = FALSE,
@@ -63,7 +63,7 @@ rm(geno)
 
 # 38,920 samples
 KINGmat <- kingToMatrix(
-  "PCAiR_FILE/TWB1_relatedness_deg2plus.king",
+  "PCAiR_FILE/TWB1_hg38_relatedness_deg2plus.king",
   estimator = "Kinship",
   sample.include = geno.ids,
   verbose = TRUE

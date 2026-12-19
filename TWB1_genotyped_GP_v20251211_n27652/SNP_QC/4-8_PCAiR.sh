@@ -26,7 +26,7 @@ umask 000
 mkdir -p PCAiR_FILE
 
 ARRAY=TWB1
-input="SNP_QC_FILE/${ARRAY}_F_SNPQC05_clean"
+input="SNP_QC_FILE/Liftover_GRCh38/TWB1_GRCh38_SNPQC05_clean"
 output="PCAiR_FILE"
 
 plink2 \
@@ -63,8 +63,8 @@ king -b ${output}/${ARRAY}_SNPQC05_ldpruned.bed \
 plink2 --bfile ${output}/${ARRAY}_SNPQC05_ldpruned \
   --make-king-table zs cols=id,nsnp,kinship \
   --king-table-filter 0.0884 \
-  --out ${output}/${ARRAY}_relatedness_deg2plus
+  --out ${output}/${ARRAY}_hg38_relatedness_deg2plus
 
 # 解壓縮
-zstd -d ${output}/${ARRAY}_relatedness_deg2plus.kin0.zst \
-     -o ${output}/${ARRAY}_relatedness_deg2plus.kin0
+zstd -d ${output}/${ARRAY}_hg38_relatedness_deg2plus.kin0.zst \
+     -o ${output}/${ARRAY}_hg38_relatedness_deg2plus.kin0
