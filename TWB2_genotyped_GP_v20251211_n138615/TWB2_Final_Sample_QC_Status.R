@@ -50,7 +50,7 @@ read_exclude <- function(file) {
 GCR <- read_exclude("Primary_Sample_QC/GCR/TWB2_S01_GCR_exclude.txt")
 SEX <- read_exclude("Primary_Sample_QC/Sex/TWB2_S02_sex.problems.txt")
 HET <- read_exclude("Primary_Sample_QC/HET/TWB2_batch_remove_samples_het.txt")
-King <-read_exclude("Population_structure_analysis/TWB2.relatedsamples.tsv")
+King <-read_exclude("SNP_QC/TWB2.relatedsamples.tsv")
 EAS <- read_exclude("Population_structure_analysis/TWB2_NOT_EAS.id")
 
 # Create sample QC status
@@ -68,8 +68,10 @@ sample_status_2 <- data.frame(
 sample_status_2 <- sample_status_2 %>%
   mutate(
     Final_Status = case_when(
-      rowSums(across(everything())) > 0 ~ "Exclude",
-      TRUE ~ "Pass"
+      `Kinship relation (> 0.0884)` == 1 ~ "Relation",
+      rowSums(across(c(GCR, SEX, HET, `Predict no EAS population`)),
+              na.rm = TRUE) > 0 ~ "Exclude",
+      TRUE ~ "Unrelation"
     )
   )
 
@@ -79,6 +81,6 @@ head(sample_status_2)
 # Export
 write.csv(
   sample_status_2,
-  "TWB2_sample_QC_status.csv",
+  "../lab_info/TWB2_sample_QC_status.csv",
   quote = FALSE
 )

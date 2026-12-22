@@ -15,6 +15,9 @@ INPUT="${File}/${ARRAY}_F_SNPQC05_clean"
 OUTPUT="${ARRAY}_GRCh38_SNPQC05_clean"
 OUTDIR="${File}/Liftover_GRCh38"
 
+mkdir -p "${OUTDIR}"
+mkdir -p "Harmonization"
+
 CHAIN="${CHAIN:-../../hg19ToHg38.over.chain.gz}"
 LIFTOVER="${LIFTOVER:-liftOver}"
 PLINK="plink"
@@ -45,11 +48,6 @@ for tool in "${LIFTOVER}" "${PLINK}"; do
         exit 1
     fi
 done
-
-if [[ -e "${OUTDIR}" ]]; then
-    echo "ERROR: Output directory already exists: ${OUTDIR}" >&2
-    exit 1
-fi
 
 ########################################
 # Temporary files
