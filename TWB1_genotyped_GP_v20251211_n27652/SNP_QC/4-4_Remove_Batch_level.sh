@@ -22,4 +22,4 @@ plink2 \
 
 rm -rf SNP_QC_temp/ \
   "${ARRAY}_F_SNPQC05_batch_effect"/B{1..14}\
-  "${OUTDIR}${ARRAY}_F_SNPQC05_rmBatch"
+  "${OUTDIR}${ARRAY}_F_SNPQC05_rmBatch".{bed,bim,fam,log}

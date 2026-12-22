@@ -37,7 +37,7 @@ NR > 1 {
 
 # Step 2: 只用訓練樣本做 SNP QC 和 LD pruning
 plink2 \
-  --bfile "$input" \
+  --bfile "$BFILE" \
   --keep "$tmp/candidates.keep" \
   --autosome --snps-only just-acgt \
   --max-alleles 2 --rm-dup exclude-all \
@@ -48,21 +48,20 @@ plink2 \
 
 # Step 3: 用 KING 找出訓練樣本中的近親
 plink2 \
-  --bfile "$input" \
+  --bfile "$BFILE" \
   --keep "$tmp/candidates.keep" \
   --extract "$tmp/LD.prune.in" \
   --make-king-table cols=id,nsnp,kinship \
   --king-table-filter "$kinship" \
   --threads "$threads" \
   --out "$tmp/KING"
-zstd -d ${tmp}/KING.kin0.zst \
-     -o ${tmp}/KING.kin0
+
 
 # Step 4: 用同一組 SNP 做 PCAiR，投影訓練組中的近親
 plink2 \
-  --bfile "$input" \
-  --keep "$tmp/project.keep" \
-  --extract "$tmp/candidates.keep" \
+  --bfile "$BFILE" \
+  --keep "$tmp/candidates.keep" \
+  --extract "$tmp/LD.prune.in" \
   --make-bed \
   --threads "$threads" \
   --out "$tmp/LD_pruned"

@@ -4,6 +4,7 @@ setwd("/SATA2TB/Taiwan_Biobank/TWB2_genotyped_GP_v20251211_n138615/GWAS")
 library(data.table)
 library(SNPRelate)
 library(GENESIS)
+library(GWASTools)
 
 # Settings
 
@@ -33,7 +34,7 @@ fam <- read_ids(paste0(bfile, ".fam"))
 if (nrow(fsetdiff(train, fam))) stop("Some training IDs not found in genotype data.")
 snps <- readLines(file.path(outdir, "LD.prune.in"))
 bim <- fread(paste0(bfile, ".bim"), header = FALSE, select = 2, colClasses = "character")[[1]]
-if (length(snps) < n_pc || anyDuplicated(bim) || !setequal(snps, bim)) stop("Check LD-pruned SNPs")
+if (length(snps) < n_pcs || anyDuplicated(bim) || !setequal(snps, bim)) stop("Check LD-pruned SNPs")
 
 
 ## Training PCAiR 1-20
@@ -110,13 +111,13 @@ pc <- pcair(
   genoData,
   kinobj = KINGmat,
   divobj = NULL,
-  kin.thresh = 0.0884,
+  kin.thresh = kinship_cutoff,
   num.cores = 80,
   verbose = TRUE,
   maf = 0.05,
   missing.rate = 0.01,
   algorithm = "randomized",
-  eigen.cnt = 32
+  eigen.cnt = n_pcs
 )
 
 

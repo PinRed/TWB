@@ -26,6 +26,20 @@ path2 = "/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/SNP_QC"
 setwd(path2)
 
 
+### ============ 1. Read genotype ============
+
+snpgdsBED2GDS(bed.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.bed", bim.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.bim", fam.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.fam", out.gdsfn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.gds")
+
+geno <- GdsGenotypeReader(
+  filename = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.gds"
+)
+
+genoData <- GenotypeData(geno)
+geno.ids <- as.character(getScanID(genoData))
+
+rm(geno)
+
+### ============ 2. Read KING output ============
 
 ### ============ 轉換KingToMatrix格式 ============
 
@@ -45,21 +59,6 @@ write.table(
   row.names = FALSE,
   col.names = TRUE
 )
-
-### ============ 1. Read genotype ============
-
-snpgdsBED2GDS(bed.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.bed", bim.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.bim", fam.fn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.fam", out.gdsfn = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.gds")
-
-geno <- GdsGenotypeReader(
-  filename = "PCAiR_FILE/TWB1_SNPQC05_ldpruned.gds"
-)
-
-genoData <- GenotypeData(geno)
-geno.ids <- as.character(getScanID(genoData))
-
-rm(geno)
-
-### ============ 2. Read KING output ============
 
 # 38,920 samples
 KINGmat <- kingToMatrix(
