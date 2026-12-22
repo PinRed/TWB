@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 mkdir -p SNP_QC_FILE
+mkdir -p Harmonization
+
 umask 000
-ARRAY=TWB2
+ARRAY=TWB1
 Input_BFILE="SNP_QC_temp/${ARRAY}_F_SNPQC04_hwe"
-Exclude_SNPs="TWB2_F_SNPQC05_batch_effect/problematic_variants_to_exclude.txt"
+Exclude_SNPs="TWB1_F_SNPQC05_batch_effect/problematic_variants_to_exclude.txt"
 OUTDIR="SNP_QC_FILE/"
 
 plink2 \
@@ -18,9 +20,6 @@ plink2 \
   --make-bed \
   --out "${OUTDIR}${ARRAY}_F_SNPQC05_clean"
 
-mkdir -p Harmonization
-
-
 rm -rf SNP_QC_temp/ \
-  "${ARRAY}_F_SNPQC05_batch_effect"/B{0001..0153} \
+  "${ARRAY}_F_SNPQC05_batch_effect"/B{1..14}\
   "${OUTDIR}${ARRAY}_F_SNPQC05_rmBatch"

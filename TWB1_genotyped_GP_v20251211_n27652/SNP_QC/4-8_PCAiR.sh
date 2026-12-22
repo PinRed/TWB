@@ -50,7 +50,7 @@ plink2 \
   --out ${output}/${ARRAY}_SNPQC05_prune
   
  plink2 \
-  --bfile ${output}/${ARRAY}_SNPQC05_qc \
+  --bfile ${input} \
   --extract ${output}/${ARRAY}_SNPQC05_prune.prune.in \
   --make-bed \
   --out ${output}/${ARRAY}_SNPQC05_ldpruned 
