@@ -31,7 +31,6 @@ output="PCAiR_FILE"
 
 plink2 \
   --bfile ${input} \
-  --extract ../Batch-level_SNP_QC/intersect_snps_chrpos_refalt.id \
   --exclude bed0 /SATA2TB/Taiwan_Biobank/1kGP_SGDP_prep/metadata/HIGH_LD_REGION_BED_all_builds/HIGH_LD_REGION_BED_hg38.txt \
   --make-bed \
   --out ${output}/${ARRAY}_SNPQC05

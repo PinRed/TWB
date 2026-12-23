@@ -42,35 +42,12 @@ plink \
     --make-bed \
     --out "${OUTDIR}/${ARRAY}_finalsample_base"
 
-
-############################################################
-# F-SNPQC-01.5: Remove duplicate SNP IDs
-#
-# Keep the first occurrence of each SNP ID.
-############################################################
-
-
-awk '
-    seen[$2]++ { print $2 }
-' "${OUTDIR}/${ARRAY}_finalsample_base.bim" \
-  | sort -u \
-  > "${OUTDIR}/${ARRAY}_duplicate_snps.exclude"
-
-printf "Duplicate SNP IDs excluded: %d\n" \
-    "$(wc -l < "${OUTDIR}/${ARRAY}_duplicate_snps.exclude")"
-
-plink \
-    --bfile "${OUTDIR}/${ARRAY}_finalsample_base" \
-    --exclude "${OUTDIR}/${ARRAY}_duplicate_snps.exclude" \
-    --make-bed \
-    --out "${OUTDIR}/${ARRAY}_deduplicated"
-
 ############################################################
 # F-SNPQC-02: SNP call rate
 ############################################################
 
 plink \
-    --bfile "${OUTDIR}/${ARRAY}_deduplicated" \
+    --bfile "${OUTDIR}/${ARRAY}_finalsample_base" \
     --geno 0.02 \
     --make-bed \
     --out "${OUTDIR}/${ARRAY}_F_SNPQC02_callrate"
