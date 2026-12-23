@@ -15,7 +15,6 @@ tmp="${output}/tmp"
 threads=24
 kinship=0.0884
 
-mkdir -p "${output}"
 mkdir -p "$tmp"
 
 # Check files exists

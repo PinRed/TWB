@@ -26,6 +26,7 @@ twb2="${outdir}/${ARRAY}_S03"
 
 plink2 \
   --bfile "../Primary_SNP_QC/${ARRAY}_S03_all_QC_clean" \
+  -extract "../Batch-level_SNP_QC/intersect_snps_chrpos_refalt.id" \
   --set-all-var-ids '@:#:$r:$a' \
   --make-bed \
   --out "${twb2}"

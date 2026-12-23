@@ -1,5 +1,6 @@
 #!/bin/bash
 set -Eeuo pipefail
+umask 000
 
 # ==========================================
 # TWB2 Eagle2 + Minimac4

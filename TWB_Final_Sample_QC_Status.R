@@ -2,7 +2,7 @@ library(dplyr)
 setwd("/SATA2TB/Taiwan_Biobank/lab_info")
 
 # Read Data
-TWB_status <- read.csv2("TWB_sample_list_PreQC.csv",header = TRUE,sep = ",")
+TWB_status <- read.csv2("TWB_sample_revised_PreQC.csv",header = TRUE,sep = ",")
 head(TWB_status)
 
 TWB1_Sample <- read.csv2("TWB1_sample_QC_status.csv",header = TRUE, sep = ",")
@@ -26,7 +26,7 @@ TWB_status <- TWB_status %>%
   mutate(
     Revised_Keep_2 = case_when(
       Status == "Exclude" ~ FALSE,
-      Cohort == "Training" ~ TRUE,
+      Cohort == "Training" & Status %in% c("Relation", "Unrelation") ~ TRUE,
       Cohort %in% c("Testing", "Validation") &
         Status == "Unrelation" ~ TRUE,
       TRUE ~ FALSE
@@ -38,6 +38,8 @@ TWB_status_post <- TWB_status %>%
   select(Release_No, Cohort, Array, LabID)
 
 head(TWB_status_post)
+table(TWB_status_post$Cohort)
+table(TWB_status$Revised_Keep,TWB_status$Status)
 
 write.csv(
   TWB_status,

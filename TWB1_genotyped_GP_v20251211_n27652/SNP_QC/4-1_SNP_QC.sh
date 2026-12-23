@@ -23,6 +23,7 @@ ARRAY="TWB1"
 
 INPUT="../Primary_SNP_QC/${ARRAY}_S03_all_QC_clean"
 FINAL_SAMPLES="../Population_structure_analysis/${ARRAY}_EAS.id"
+KEEP_BATCH_LEVEL_SNPs="../Batch-level_SNP_QC/intersect_snps.id"
 OUTDIR="SNP_QC_temp"
 
 mkdir -p "${OUTDIR}"
@@ -37,6 +38,7 @@ mkdir -p "${OUTDIR}"
 plink \
     --bfile "${INPUT}" \
     --keep "${FINAL_SAMPLES}" \
+    --extract "${KEEP_BATCH_LEVEL_SNPs}" \
     --make-bed \
     --out "${OUTDIR}/${ARRAY}_finalsample_base"
 

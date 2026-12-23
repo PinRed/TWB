@@ -19,7 +19,7 @@ open(fa)
 fai <- scanFaIndex(fa)
 fasta_chromosomes <- as.character(seqnames(fai))
 
-setwd("/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/SNP_QC")
+setwd("/SATA2TB/Taiwan_Biobank/TWB1_genotyped_GP_v20251211_n27652/SNP_QC/")
 ARRAY <- "TWB1"
 input_prefix <- paste0(ARRAY, "_GRCh38_SNPQC05_clean")
 dir <- "SNP_QC_FILE/Liftover_GRCh38/"

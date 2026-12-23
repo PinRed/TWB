@@ -112,7 +112,7 @@ pc <- pcair(
   kinobj = KINGmat,
   divobj = NULL,
   kin.thresh = kinship_cutoff,
-  num.cores = 80,
+  num.cores = threads,
   verbose = TRUE,
   maf = 0.05,
   missing.rate = 0.01,
