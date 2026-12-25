@@ -56,7 +56,9 @@ pos_key <- paste(bim$CHR, bim$BP, sep = ":")
 bim$POSITION_DUPLICATE <- duplicated(pos_key) |
   duplicated(pos_key, fromLast = TRUE)
 
+print("ID DUPLICATE :")
 table(bim$ID_DUPLICATE)
+print("POSITION DUPLICATE :")
 table(bim$POSITION_DUPLICATE)
 
 
